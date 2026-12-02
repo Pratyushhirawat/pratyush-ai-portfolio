@@ -58,13 +58,25 @@ export const products: Product[] = [
   },
   {
     id: "interviewai",
-    name: "interviewAI",
+    name: "InterviewAI",
     description:
       "An all-in-one AI career prep platform — resume builder with ATS scoring, an AI-generated learning roadmap, and a voice-based AI interviewer for technical and HR rounds, complete with a built-in code editor.",
       image: "/images/interviewDashboard.jpeg",
     stack: ["React", "Node.js", "Express", "MongoDB", "Redis", "Docker"],
     aiTech: ["AI Voice Interviewer", "LLM Agents", "ATS Resume Scoring", "Speech-to-Text"],
     github: "https://github.com/Pratyushhirawat/interviewAI",
+    status: "Completed",
+    category: "Major",
+    tags: ["AI", "Full Stack", "Major"],
+  },
+  {
+    id: "syntaxAI",
+    name: "SyntaxAI",
+    description:
+      "Syntax.AI is a full-stack, Cursor-style online code editor. Instead of only suggesting code, its AI agent can actually modify your project: it reads your file tree, creates folders, writes files and updates existing code using tool calls.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "SocketIO", "Redux", "Redis", "Firebase", "Razorpay"],
+    aiTech: ["Langchain", "Langgraph", "zod", "openrouter"],
+    github: "https://github.com/Pratyushhirawat/Syntax.AI",
     status: "Completed",
     category: "Major",
     tags: ["AI", "Full Stack", "Major"],

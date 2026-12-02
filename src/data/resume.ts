@@ -255,12 +255,6 @@ export const experienceTimeline: TimelineEntry[] = [
       "Shipped two computer-vision-driven AI applications: a biometric attendance system and a real-time pose-tracking fitness coach with LLM-generated feedback.",
   },
   {
-    period: "2025",
-    title: "Built fitTrack",
-    description:
-      "Shipped a full-stack, production-deployed AI application integrating the Google Gemini API with a type-safe React + TypeScript frontend and Strapi backend.",
-  },
-  {
     period: "June 2025",
     title: "Graduated BCA (Data Science)",
     description: "Completed the degree at Jagannath University, Delhi.",
