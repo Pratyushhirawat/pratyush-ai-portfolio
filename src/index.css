@@ -1,26 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&family=JetBrains+Mono:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600..900&family=Inter:wght@300..700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-blue-50: #f0f4fa;
+  --color-blue-100: #dde6f4;
+  --color-blue-200: #bccbe6;
+  --color-blue-300: #8fa6d0;
+  --color-blue-400: #5f7cb3;
+  --color-blue-500: #3d5a94;
+  --color-blue-600: #2a4478;
+  --color-blue-700: #1b2f5e;
+  --color-blue-800: #14244a;
+  --color-blue-900: #0e1a36;
+  --color-indigo-50: #f0f4fa;
+  --color-indigo-100: #dde6f4;
+  --color-indigo-200: #bccbe6;
+  --color-indigo-300: #8fa6d0;
+  --color-indigo-400: #5f7cb3;
+  --color-indigo-500: #3d5a94;
+  --color-indigo-600: #2a4478;
+  --color-indigo-700: #1b2f5e;
+  --color-indigo-800: #14244a;
+  --color-indigo-900: #0e1a36;
+  --color-violet-50: #f0f4fa;
+  --color-violet-100: #dde6f4;
+  --color-violet-200: #bccbe6;
+  --color-violet-300: #8fa6d0;
+  --color-violet-400: #5f7cb3;
+  --color-violet-500: #3d5a94;
+  --color-violet-600: #2a4478;
+  --color-violet-700: #1b2f5e;
+  --color-violet-800: #14244a;
+  --color-violet-900: #0e1a36;
+  --font-display: "Playfair Display", Georgia, serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #0A0E1A;
-  --color-surface: #10162A;
-  --color-surface-2: #161D33;
-  --color-line: #232B45;
-  --color-paper: #F7F8FC;
-  --color-paper-surface: #FFFFFF;
-  --color-paper-line: #E2E5F0;
+  --color-ink: #0d1220;
+  --color-surface: #151c2e;
+  --color-surface-2: #1c253b;
+  --color-line: #2b3654;
+  --color-paper: #F7F0E1;
+  --color-paper-surface: #FFF9EC;
+  --color-paper-line: #E6D5BC;
 
-  --color-indigo: #6C8CFF;
-  --color-indigo-dim: #4C6EF5;
-  --color-teal: #29E0C9;
+  --color-indigo: #1b2f5e;
+  --color-indigo-dim: #1b2f5e;
+  --color-teal: #9db8ff;
   --color-coral: #FF7A59;
-  --color-violet: #A78BFA;
+  --color-violet: #3d5a94;
 
   --animate-drift: drift 18s ease-in-out infinite;
   --animate-pulse-slow: pulseSlow 3s ease-in-out infinite;
@@ -38,6 +68,11 @@
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
+}
+
+.dark {
+  --color-indigo: #8fadff;
+  --color-indigo-dim: #9db8ff;
 }
 
 * {
@@ -67,12 +102,9 @@ body {
   color: #fff;
 }
 
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--color-indigo-dim);
-  border-radius: 8px;
-}
+/* browser ka scrollbar chhupa diya, ScrollBar.tsx wala dikhega */
+html { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
 
 a:focus-visible, button:focus-visible{
   outline: 2px solid ;
@@ -105,16 +137,19 @@ a:focus-visible, button:focus-visible{
 }
 
 .glass-light {
-  background: color-mix(in srgb, #ffffff 70%, );
+  background: var(--color-paper-surface);
   backdrop-filter: blur(16px);
   border: 1px solid var(--color-paper-line);
 }
 
+.dark .glass-light {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+}
+
 .mono-tag {
   font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
 }
 
 .grid-noise {
@@ -122,4 +157,14 @@ a:focus-visible, button:focus-visible{
     linear-gradient(color-mix(in srgb, var(--color-indigo) 8%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, var(--color-indigo) 8%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* cream ke peeche navy glow */
+.navy-glow {
+  background-image: radial-gradient(ellipse 60% 70% at 50% 35%,
+    color-mix(in srgb, #2b55c4 24%, transparent), transparent 75%);
+}
+.dark .navy-glow {
+  background-image: radial-gradient(ellipse 60% 70% at 50% 35%,
+    color-mix(in srgb, #5f7cb3 28%, transparent), transparent 75%);
 }

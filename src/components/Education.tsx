@@ -5,9 +5,9 @@ import SectionHeading from "./SectionHeading";
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-28">
+    <section id="education" className="relative pb-28">
       <div className="mx-auto max-w-4xl px-5">
-        <SectionHeading eyebrow="" title="Academic foundation" />
+        <SectionHeading eyebrow="" title="Education" />
 
         <div className="mt-14 space-y-6">
           {education.map((e) => (

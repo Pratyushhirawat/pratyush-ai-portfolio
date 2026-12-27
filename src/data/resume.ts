@@ -4,8 +4,7 @@ export const personal = {
     "AI Engineer",
     "Machine Learning Engineer",
     "Data Scientist",
-    "GenAI Developer",
-    "Data Analyst",
+    
   ],
   tagline: "Aspiring Data Scientist — Machine Learning, Python & AI",
   location: "Delhi, India",

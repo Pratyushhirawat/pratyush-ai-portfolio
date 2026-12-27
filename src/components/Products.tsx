@@ -33,7 +33,7 @@ export default function Products() {
             <button
               key={tag}
               onClick={() => setActive(tag)}
-              className={`relative rounded-full cursor-pointer opacity-95 px-4 py-2 font-mono text-xs uppercase tracking-wide transition-colors ${
+              className={`relative rounded-full cursor-pointer opacity-95 px-4 py-2 font-mono text-xs transition-colors ${
                 active === tag ? "text-ink" : "text-current/60 hover:text-indigo-dim dark:hover:text-blue-200"
               }`}
             >
@@ -66,7 +66,7 @@ export default function Products() {
                     {p.image ? (
                       <img src={p.image} alt={p.name} className="h-full w-full object-cover" />
                     ) : (
-                      <span className="font-mono text-xs uppercase tracking-widest text-current/40">
+                      <span className="font-mono text-xsst text-current/40">
                         {p.name}
                       </span>
                     )}
@@ -142,7 +142,7 @@ export default function Products() {
                           href={p.caseStudyUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="ml-auto flex items-center gap-1.5 font-mono text-[11px] uppercase text-current/60 hover:text-indigo-dim"
+                          className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-current/60 hover:text-indigo-dim"
                         >
                           <FileText size={13} /> Case Study
                         </a>

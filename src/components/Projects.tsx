@@ -34,16 +34,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         style={{ transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
         className="rounded-[1.4rem] transition-transform duration-200 ease-out"
       >
-        <div className="relative overflow-hidden rounded-[1.4rem] bg-linear-to-br from-surface to-surface-2 p-7">
+        <div className="relative overflow-hidden rounded-[1.4rem] bg-linear-to-br from-blue-700 to-blue-900 p-7">
           <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-linear-to-br from-indigo/25 to-teal/15 blur-3xl" />
 
           <div className="relative flex flex-wrap items-start justify-between gap-3">
             <div>
-              <span className="mono-tag text-blue-300">project_0{index + 1}</span>
               <h3 className="mt-2 font-display text-2xl font-semibold text-paper">{project.title}</h3>
             </div>
             <div className="flex items-center gap-2">
-              <span className="mono-tag rounded-full bg-black px-3 py-1 text-white/70">
+              <span className="mono-tag rounded-full bg-black/30 px-3 py-1 text-white/70">
                 {project.category}
               </span>
               <span
@@ -77,7 +76,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 font-mono text-xs uppercase text-paper transition-colors hover:bg-white/20"
+                className="flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 font-mono text-xs text-paper transition-colors hover:bg-white/20"
               >
                 <GithubIcon size={14} /> Code
               </a>
@@ -87,14 +86,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.demo}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-full bg-linear-to-r from-indigo to-blue-300 px-4 py-2 font-mono text-xs uppercase text-ink transition-transform hover:scale-105"
+                className="flex items-center gap-1.5 rounded-full bg-linear-to-r from-paper to-paper px-4 py-2 font-mono text-xs text-blue-800 transition-transform hover:scale-105"
               >
                 <ExternalLink size={14} /> Live Demo
               </a>
             )}
             <button
               onClick={() => setExpanded((v) => !v)}
-              className="ml-auto flex items-center gap-1 font-mono text-xs uppercase text-paper/60 transition-colors hover:text-indigo-dim cursor-pointer"
+              className="ml-auto flex items-center gap-1 font-mono text-xs text-paper/60 transition-colors hover:text-teal cursor-pointer"
             >
               Details
               <motion.span animate={{ rotate: expanded ? 180 : 0 }}>
@@ -114,15 +113,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               >
                 <div className="mt-6 grid grid-cols-1 gap-5 border-t border-white/10 pt-6 text-paper/80 sm:grid-cols-2">
                   <div>
-                    <p className="mono-tag text-indigo-dim">Problem</p>
+                    <p className="mono-tag text-teal">Problem</p>
                     <p className="mt-2 text-sm leading-relaxed">{project.problem}</p>
                   </div>
                   <div>
-                    <p className="mono-tag text-indigo-dim">Solution</p>
+                    <p className="mono-tag text-teal">Solution</p>
                     <p className="mt-2 text-sm leading-relaxed">{project.solution}</p>
                   </div>
                   <div>
-                    <p className="mono-tag text-indigo-dim">Features</p>
+                    <p className="mono-tag text-teal">Features</p>
                     <ul className="mt-2 space-y-1.5 text-sm leading-relaxed">
                       {project.features.map((f) => (
                         <li key={f} className="flex gap-2">
@@ -133,11 +132,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     </ul>
                   </div>
                   <div>
-                    <p className="mono-tag text-indigo-dim">Architecture</p>
+                    <p className="mono-tag text-teal">Architecture</p>
                     <p className="mt-2 text-sm leading-relaxed">{project.architecture}</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <p className="mono-tag text-indigo-dim">Results</p>
+                    <p className="mono-tag text-teal">Results</p>
                     <p className="mt-2 text-sm leading-relaxed">{project.results}</p>
                   </div>
                 </div>

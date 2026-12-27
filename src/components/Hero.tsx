@@ -1,167 +1,87 @@
-import { useEffect, useState, lazy, Suspense } from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, ArrowDown, Download, Send } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Download, Mail, Rocket, Award } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { personal } from "../data/resume";
-const NeuralBackground = lazy(() => import("./NeuralBackground"));
 
-function useTypewriter(words: string[], speed = 65, pause = 1200) {
-  const [text, setText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
+const socials = [
+  { icon: GithubIcon, href: personal.github, label: "GitHub" },
+  { icon: LinkedinIcon, href: personal.linkedin, label: "LinkedIn" },
+  { icon: Mail, href: `mailto:${personal.email}`, label: "Email" },
+];
 
-  useEffect(() => {
-    const current = words[wordIndex % words.length];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!deleting && text.length < current.length) {
-      timeout = setTimeout(
-        () => setText(current.slice(0, text.length + 1)),
-        speed,
-      );
-    } else if (!deleting && text.length === current.length) {
-      timeout = setTimeout(() => setDeleting(true), pause);
-    } else if (deleting && text.length > 0) {
-      timeout = setTimeout(
-        () => setText(current.slice(0, text.length - 1)),
-        speed / 1.6,
-      );
-    } else if (deleting && text.length === 0) {
-      setDeleting(false);
-      setWordIndex((i) => i + 1);
-    }
-    return () => clearTimeout(timeout);
-  }, [text, deleting, wordIndex, words, speed, pause]);
-
-  return text;
-}
+const card =
+  "absolute flex items-center gap-3 rounded-2xl border border-current/10 bg-paper-surface/95 px-4 py-3 shadow-xl shadow-blue-900/10 dark:bg-surface/95";
 
 export default function Hero() {
-  const typed = useTypewriter(personal.titles);
+  const still = useReducedMotion();
+
+  // upar-niche float karne wala animation
+  const float = (distance: number, seconds: number) =>
+    still
+      ? {}
+      : {
+          animate: { y: [0, -distance, 0] },
+          transition: { duration: seconds, repeat: Infinity, ease: "easeInOut" as const },
+        };
 
   return (
-    <section
-      id="top"
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-20"
-    >
-      <div className="absolute inset-0 grid-noise opacity-60" />
-      <div className="absolute inset-0">
-        <Suspense fallback={null}>
-          <NeuralBackground />
-        </Suspense>
-      </div>
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent via-transparent to-paper dark:to-ink" />
+    <section id="top" className="relative flex min-h-screen items-center overflow-hidden pt-32 pb-16">
+      <div className="grid-noise pointer-events-none absolute inset-0 opacity-50 mask-[radial-gradient(closest-side,black,transparent)]" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 lg:grid-cols-[1.15fr_0.85fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <div className="mono-tag mb-5 flex items-center gap-2 text-indigo-dim dark:text-teal">
-            <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-indigo" />
-            {/* model_card // pratyush_hirawat.v1 //  */}
-            status: online
-          </div>
-
-          <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            {personal.name}
-          </h1>
-
-          <div className="mt-5 h-10 font-mono text-xl text-indigo-dim dark:text-teal sm:text-2xl">
-            <span className="text-gradient">{typed}</span>
-            <span className="animate-pulse-slow">_</span>
-          </div>
-
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-current/70 sm:text-lg">
-            {personal.summary}
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-indigo/25 bg-indigo/10 px-4 py-2 text-xs font-semibold text-indigo">
+            <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
+            Data Science graduate, {personal.location}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="/resume.pdf"
-              download
-              className="group flex items-center gap-2 rounded-full bg-linear-to-r from-blue-200 to-blue-900  dark:from-indigo-200 dark:to-indigo-700 dark:text-white opacity-90 px-6 py-3 font-mono text-xs uppercase tracking-wide text-ink shadow-lg shadow-indigo/20 transition-transform hover:scale-105"
-            >
-              <Download size={15} /> Download Resume
+          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
+            Building AI that
+            <span className="block w-fit bg-linear-to-r from-blue-800 to-blue-400 bg-clip-text pb-1 text-transparent dark:from-blue-300 dark:to-blue-100">
+              Solves
+            </span>
+            Real Problems
+          </h1>
+
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-current/70">
+            I’m {personal.name}. I build apps with machine learning, LLMs and RAG pipelines,
+            from the model to the screen you use.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" className="flex items-center gap-2 rounded-xl bg-linear-to-r from-blue-800 to-blue-500 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-900/25 transition hover:-translate-y-0.5">
+              Explore Projects <ArrowRight size={18} />
             </a>
-            <a
-              href="#projects"
-              className="group flex items-center gap-2 rounded-full bg-linear-to-r from-violet-200 to-violet-900 dark:from-blue-200 dark:to-blue-900 dark:text-white opacity-100 px-6 py-3 font-mono text-xs uppercase tracking-wide text-ink shadow-lg shadow-indigo/20 transition-transform hover:scale-105"
-            >
-              View Projects
-            </a>
-            <a
-              href="#contact"
-              className="group flex items-center gap-2 rounded-full bg-linear-to-r from-blue-200 to-blue-900 dark:from-indigo-200 dark:to-indigo-700 dark:text-white  opacity-90 px-6 py-3 font-mono text-xs uppercase tracking-wide text-ink shadow-lg shadow-indigo/20 transition-transform hover:scale-105"
-            >
-              <Send size={14} /> Hire Me
+            <a href="/resume.pdf" download className="flex items-center gap-2 rounded-xl border border-current/20 px-7 py-4 font-semibold transition hover:-translate-y-0.5 hover:border-indigo hover:text-indigo">
+              Download Resume <Download size={18} />
             </a>
           </div>
 
-          <div className="mt-10 flex items-center gap-4">
-            {[
-              { icon: GithubIcon, href: personal.github, label: "GitHub" },
-              {
-                icon: LinkedinIcon,
-                href: personal.linkedin,
-                label: "LinkedIn",
-              },
-              { icon: Mail, href: `mailto:${personal.email}`, label: "Email" },
-            ].map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="border border-blue-200 flex h-11 w-11 items-center justify-center rounded-full transition-transform hover:scale-110 hover:text-indigo-900"
-              >
+          <div className="mt-8 flex gap-3">
+            {socials.map(({ icon: Icon, href, label }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-full border border-current/15 transition hover:scale-110 hover:text-indigo">
                 <Icon size={17} />
               </a>
             ))}
-            <div className="flex items-center gap-1.5 pl-2 font-mono text-xs text-current/50">
-              <MapPin size={13} /> {personal.location}
-            </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6 }}
-              whileHover={{ y: -8 }}
-          className="relative mx-auto w-full max-w-sm"
-        >
-          <div className="absolute -inset-6 rounded-[2.5rem] bg-linear-to-br from-indigo/30 via-blue-400/30 to-violet/30 blur-2xl" />
-          <div className="border border-blue-200 relative overflow-hidden rounded-4xl p-2">
-            <div className="relative aspect-4/5 w-full overflow-hidden rounded-[1.6rem] bg-linear-to-br from-surface to-surface-2 dark:from-surface dark:to-surface-2">
-              <img
-                src="/images/portrait.png"
-                alt="Pratyush Hirawat"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="flex items-center justify-between px-3 py-3 font-mono text-[11px] uppercase tracking-wide text-current/50">
-              <span>Pratyush Hirawat</span>
-              <span className="flex items-center gap-1 text-indigo">
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo" /> active
-              </span>
-            </div>
+        <motion.div {...float(16, 5)} className="relative mx-auto w-full max-w-sm">
+          <div className="rounded-4xl border border-indigo/20 bg-paper-surface p-2 shadow-2xl shadow-blue-900/15 dark:bg-surface">
+            <img src="/images/portrait.png" alt={personal.name} className="aspect-4/5 w-full rounded-[1.6rem] object-cover" />
           </div>
+
+          <motion.div {...float(10, 3.5)} className={`${card} -top-5 right-0 sm:-right-8`}>
+            <Rocket size={20} className="text-indigo" />
+            <p className="text-sm font-semibold">3+ Projects</p>
+          </motion.div>
+
+          <motion.div {...float(12, 4)} className={`${card} bottom-8 left-0 sm:-left-10`}>
+            <Award size={20} className="text-indigo" />
+            <p className="text-sm font-semibold">4+ Certifications</p>
+          </motion.div>
         </motion.div>
       </div>
-
-      <motion.a
-        href="#about"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-current/40"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity }}
-        aria-label="Scroll down"
-      >
-        <ArrowDown size={20} />
-      </motion.a>
     </section>
   );
 }

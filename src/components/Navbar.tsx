@@ -4,13 +4,11 @@ import { Moon, Sun, Menu, X, Download } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 
 const links = [
+  { href: "#top", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#projects", label: "Projects" },
   { href: "#products", label: "Products" },
-  { href: "#experience", label: "Experience" },
-  { href: "#education", label: "Education" },
-  { href: "#services", label: "Services" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -31,24 +29,22 @@ export default function Navbar() {
         scrolled ? "py-2" : "py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5">
+      <div className="mx-3 flex max-w-6xl items-center justify-between rounded-full border border-current/10 bg-paper-surface/90 px-3 py-2 shadow-lg shadow-blue-900/10 backdrop-blur-md sm:mx-auto dark:bg-surface/90">
         <motion.a
           href="#top"
-          className={`border border-blue-200 dark:border-indigo-300 flex items-center gap-2 rounded-full px-4 py-2 font-mono text-sm font-semibold tracking-tight ${
-            scrolled ? "" : ""
-          }`}
+          className="flex flex-col items-center gap-0.5 px-2"
           whileHover={{ scale: 1.03 }}
         >
-          <span className="h-2 w-2 animate-pulse-slow rounded-full bg-indigo-800" />
-          PH<span className="text-indigo-800">.</span>ai
+          <img src="/favicon.png" alt="" className="h-9 w-9" />
+          <span className="text-[9px] font-semibold leading-none tracking-wide">PH Studios</span>
         </motion.a>
 
-        <nav className="border border-blue-200  dark:border-indigo-300 hidden items-center gap-1 rounded-full px-2 py-2 lg:flex">
+        <nav className="hidden items-center gap-1 rounded-full px-2 py-2 lg:flex">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-current/70 transition-colors hover:bg-indigo/10 hover:text-indigo"
+              className="rounded-full px-3 py-1.5 font-mono text-xs text-current/70 transition-colors hover:bg-indigo/10 hover:text-indigo"
             >
               {l.label}
             </a>
@@ -59,7 +55,7 @@ export default function Navbar() {
           <a
             href="/resume.pdf"
             download
-            className="border border-blue-200 dark:border-indigo-300 text-shadow-white hidden items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wide transition-colors hover:text-indigo sm:flex"
+            className="border border-blue-200 dark:border-indigo-300 text-shadow-white hidden items-center gap-2 rounded-full px-4 py-2 font-mono text-xs transition-colors hover:text-indigo sm:flex"
           >
             <Download size={14} /> Resume
           </a>
@@ -104,7 +100,7 @@ export default function Navbar() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 font-mono text-sm uppercase tracking-wide hover:bg-indigo/10 hover:text-indigo"
+                  className="rounded-lg px-3 py-3 font-mono text-sm hover:bg-indigo/10 hover:text-indigo"
                 >
                   {l.label}
                 </a>

@@ -1,124 +1,115 @@
-import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, Check } from "lucide-react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { personal } from "../data/resume";
-import SectionHeading from "./SectionHeading";
+import Faq from "./Faq";
+
+const digits = personal.phone.replace(/\D/g, "");
+
+const details = [
+  { icon: Phone, label: "Phone", value: personal.phone, href: `tel:+${digits}` },
+  { icon: Mail, label: "Email", value: personal.email, href: `mailto:${personal.email}` },
+  { icon: MapPin, label: "Location", value: personal.location },
+  { icon: GithubIcon, label: "GitHub", value: "View profile", href: personal.github },
+  { icon: LinkedinIcon, label: "LinkedIn", value: "View profile", href: personal.linkedin },
+];
+
+const box = "rounded-3xl border border-indigo/15 bg-paper-surface p-6 sm:p-9 dark:bg-surface";
+const input =
+  "mt-2 w-full rounded-xl border border-current/10 bg-current/5 px-4 py-3 outline-none transition-colors focus:border-indigo";
+
+const empty = { name: "", email: "", phone: "", company: "", subject: "", message: "" };
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState(empty);
 
+  const bind = (name: keyof typeof empty) => ({
+    id: name,
+    value: form[name],
+    className: input,
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [name]: e.target.value })),
+  });
+
+  // visitor ka mail app khulta hai, saari details bhari hui
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name || "a visitor"}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
-    setSent(true);
-    setTimeout(() => setSent(false), 3500);
+    const body = [
+      form.message,
+      "",
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone && `Phone: ${form.phone}`,
+      form.company && `Company: ${form.company}`,
+    ]
+      .filter((line) => line !== "")
+      .join("\n");
+    window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
-    <section id="contact" className="relative py-28">
-      <div className="mx-auto max-w-6xl px-5">
-        <SectionHeading eyebrow="" title="Let's build something intelligent" />
+    <section id="contact" className="relative">
+      <header className="navy-glow px-5 pt-36 pb-16 text-center">
+        <p className="text-sm font-bold tracking-widest text-indigo">Get in touch</p>
+        <h1 className="mx-auto mt-5 max-w-3xl font-display text-5xl font-extrabold leading-tight sm:text-7xl">
+          Got an Idea?{" "}
+          <span className="bg-linear-to-r from-blue-800 to-blue-400 bg-clip-text text-transparent dark:from-blue-300 dark:to-blue-100">
+            Let’s Make It Real
+          </span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-lg text-current/70">
+          Tell me what you’re working on, whether it’s a job opening, a project or an AI idea.
+        </p>
+      </header>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6 }}
-            className="space-y-5"
-          >
-            {[
-              { icon: Mail, label: "Email", value: personal.email, href: `mailto:${personal.email}` },
-              { icon: Phone, label: "Phone", value: personal.phone, href: `tel:${personal.phone.replace(/\s/g, "")}` },
-              { icon: MapPin, label: "Location", value: personal.location, href: undefined },
-              { icon: GithubIcon, label: "GitHub", value: "View profile", href: personal.github },
-              { icon: LinkedinIcon, label: "LinkedIn", value: "View profile", href: personal.linkedin },
-            ].map((item) => (
-              <a
-               key={item.label}
-               href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className="border border-indigo-200 dark:border-blue-100 hover:bg-blue-100 dark:hover:bg-indigo-100  dark:hover:text-black flex cursor-pointer items-center gap-4 rounded-2xl p-5">
-                <div className="flex h-11 w-11 shrink-0 border border-indigo-300 items-center justify-center rounded-xl bg-linear-to-br from-indigo/20 to-blue-200/20 text-indigo-dim dark:text-blue-300">
-                  <item.icon size={18} />
-                </div>
-                <div className="min-w-0">
-                  <p className="mono-tag text-current/40">{item.label}</p>
-                  
-                    <p className="truncate text-sm font-medium">{item.value}</p>
-                </div>
-              </a>
-            ))}
-
-            
-          </motion.div>
-
-          <motion.form
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6 }}
-            onSubmit={handleSubmit}
-            className="border border-blue-200 space-y-5 rounded-2xl p-8"
-          >
-            <div>
-              <label htmlFor="name" className="mono-tag text-current/50">Name</label>
-              <input
-                id="name"
-                required
-                value={form.name}
-                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                className="mt-2 w-full rounded-xl border border-current/15 bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-indigo-400"
-                placeholder="Your name"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="mono-tag text-current/50">Email</label>
-              <input
-                id="email"
-                type="email"
-                required
-                value={form.email}
-                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                className="mt-2 w-full rounded-xl border border-current/15 bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-indigo-400"
-                placeholder="you@email.com"
-              />
-            </div>
-            <div>
-              <label htmlFor="message" className="mono-tag text-current/50">Message</label>
-              <textarea
-                id="message"
-                required
-                rows={5}
-                value={form.message}
-                onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                className="mt-2 w-full resize-none rounded-xl border border-current/15 bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-indigo-400"
-                placeholder="Tell me about the project or role…"
-              />
-            </div>
-            <motion.button
-              type="submit"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-linear-to-r from-indigo-900 to-blue-200 px-6 py-3.5 font-mono text-xs uppercase tracking-wide text-ink"
-            >
-              {sent ? (
-                <>
-                  <Check size={15} /> Message ready — check your mail app
-                </>
-              ) : (
-                <>
-                  <Send size={15} /> Send Message
-                </>
-              )}
-            </motion.button>
-          </motion.form>
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="space-y-6">
+          <div className={box}>
+            <h2 className="font-display text-2xl font-bold">Contact information</h2>
+            <ul className="mt-6 space-y-5">
+              {details.map(({ icon: Icon, label, value, href }) => (
+                <li key={label} className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo/10 text-indigo">
+                    <Icon size={20} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-current/50">{label}</p>
+                    {href ? (
+                      <a href={href} target="_blank" rel="noreferrer" className="break-all hover:text-indigo">
+                        {value}
+                      </a>
+                    ) : (
+                      <p>{value}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+
+        <form onSubmit={handleSubmit} className={box}>
+          <h2 className="font-display text-2xl font-bold">Send me a message</h2>
+          <p className="mt-2 text-current/60">Fields marked * are required.</p>
+
+          <div className="mt-7 grid gap-5 text-sm font-semibold sm:grid-cols-2">
+            <label>Full name *<input required placeholder="Your full name" {...bind("name")} /></label>
+            <label>Email address *<input required type="email" placeholder="you@company.com" {...bind("email")} /></label>
+            <label>Phone number<input type="tel" placeholder="+91 XXXXX XXXXX" {...bind("phone")} /></label>
+            <label>Company<input placeholder="Your company name" {...bind("company")} /></label>
+            <label className="sm:col-span-2">Subject *<input required placeholder="What can I help you with?" {...bind("subject")} /></label>
+            <label className="sm:col-span-2">Message *<textarea required rows={6} placeholder="Describe your project or role…" {...bind("message")} /></label>
+          </div>
+
+          <button type="submit" className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-800 to-blue-500 py-4 font-semibold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5">
+            Send message <Send size={18} />
+          </button>
+          <p className="mt-4 text-center text-sm text-current/50">This opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+
+      <div className="pt-20">
+        <Faq />
       </div>
     </section>
   );

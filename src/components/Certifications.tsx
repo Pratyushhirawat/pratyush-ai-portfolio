@@ -25,7 +25,7 @@ export default function Certifications() {
               </div>
               <div>
                 <h3 className="font-display text-base font-semibold">{c.name}</h3>
-                <p className="mt-1 font-mono text-xs uppercase tracking-wide text-current/50">
+                <p className="mt-1 font-mono text-xs text-current/50">
                   {c.issuer}
                   {c.period ? ` · ${c.period}` : ""}
                 </p>
