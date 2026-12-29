@@ -1,6 +1,6 @@
 import { useRef, useState, type MouseEvent } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
+import { ExternalLink, Info } from "lucide-react";
 import { GithubIcon } from "./icons";
 import { projects, type Project } from "../data/resume";
 import SectionHeading from "./SectionHeading";
@@ -8,7 +8,6 @@ import SectionHeading from "./SectionHeading";
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [expanded, setExpanded] = useState(false);
 
   function handleMove(e: MouseEvent<HTMLDivElement>) {
     const el = ref.current;
@@ -37,11 +36,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="relative overflow-hidden rounded-[1.4rem] bg-linear-to-br from-blue-700 to-blue-900 p-7">
           <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-linear-to-br from-indigo/25 to-teal/15 blur-3xl" />
 
-          <div className="relative flex flex-wrap items-start justify-between gap-3">
-            <div>
+          <div className="relative flex items-start justify-between gap-3">
+            <div className="min-w-0">
               <h3 className="mt-2 font-display text-2xl font-semibold text-paper">{project.title}</h3>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <span className="mono-tag rounded-full bg-black/30 px-3 py-1 text-white/70">
                 {project.category}
               </span>
@@ -81,6 +80,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 <GithubIcon size={14} /> Code
               </a>
             )}
+            <a href={`#case-${project.id}`} className="flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 font-mono text-xs text-paper transition-colors hover:bg-white/20">
+              <Info size={14} /> Details
+            </a>
             {project.demo && (
               <a
                 href={project.demo}
@@ -91,58 +93,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 <ExternalLink size={14} /> Live Demo
               </a>
             )}
-            <button
-              onClick={() => setExpanded((v) => !v)}
-              className="ml-auto flex items-center gap-1 font-mono text-xs text-paper/60 transition-colors hover:text-teal cursor-pointer"
-            >
-              Details
-              <motion.span animate={{ rotate: expanded ? 180 : 0 }}>
-                <ChevronDown size={14} />
-              </motion.span>
-            </button>
           </div>
 
-          <AnimatePresence initial={false}>
-            {expanded && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="relative overflow-hidden"
-              >
-                <div className="mt-6 grid grid-cols-1 gap-5 border-t border-white/10 pt-6 text-paper/80 sm:grid-cols-2">
-                  <div>
-                    <p className="mono-tag text-teal">Problem</p>
-                    <p className="mt-2 text-sm leading-relaxed">{project.problem}</p>
-                  </div>
-                  <div>
-                    <p className="mono-tag text-teal">Solution</p>
-                    <p className="mt-2 text-sm leading-relaxed">{project.solution}</p>
-                  </div>
-                  <div>
-                    <p className="mono-tag text-teal">Features</p>
-                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed">
-                      {project.features.map((f) => (
-                        <li key={f} className="flex gap-2">
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-indigo-200" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <p className="mono-tag text-teal">Architecture</p>
-                    <p className="mt-2 text-sm leading-relaxed">{project.architecture}</p>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <p className="mono-tag text-teal">Results</p>
-                    <p className="mt-2 text-sm leading-relaxed">{project.results}</p>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
     </motion.div>
@@ -154,7 +106,7 @@ export default function Projects() {
     <section id="projects" className="relative py-28">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading eyebrow="" title="Shipped AI projects" />
-        <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-2">
           {projects.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} />
           ))}

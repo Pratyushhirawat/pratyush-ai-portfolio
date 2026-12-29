@@ -15,6 +15,7 @@ import Certifications from "./components/Certifications";
 import Achievements from "./components/Achievements";
 import Services from "./components/Services";
 import Contact from "./components/Contact";
+import CaseStudy from "./components/CaseStudy";
 import Footer from "./components/Footer";
 
 // har navbar link ka apna page
@@ -41,6 +42,11 @@ const experiencePage = (
 );
 
 const pages: Record<string, React.ReactNode> = {
+  "/case-snapclass": <CaseStudy id="snapclass" />,
+  "/case-ai-gym-coach": <CaseStudy id="ai-gym-coach" />,
+  "/case-interviewai": <CaseStudy id="interviewai" />,
+  "/case-cloudcraft": <CaseStudy id="cloudcraft" />,
+  "/case-syntaxAI": <CaseStudy id="syntaxAI" />,
   "/about": (
     <>
       <About />

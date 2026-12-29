@@ -32,7 +32,7 @@ export default function Hero() {
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-indigo/25 bg-indigo/10 px-4 py-2 text-xs font-semibold text-indigo">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
-            Data Science graduate, {personal.location}
+            AI/ML Engineer, {personal.location}
           </p>
 
           <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">

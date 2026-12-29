@@ -70,6 +70,19 @@ export const products: Product[] = [
     tags: ["AI", "Full Stack", "Major"],
   },
   {
+    id: "cloudcraft",
+    name: "CloudCraft",
+    description:
+      "A microservices-based marketplace for digital products. Partners publish and sell, customers pay through Razorpay, and partners get AI-generated sales analytics.",
+    image: "/images/cloudcraft.png",
+    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Redis", "Docker"],
+    aiTech: ["LangChain", "Groq", "AI Sales Analytics"],
+    github: "https://github.com/Pratyushhirawat/CloudCraft",
+    status: "Completed",
+    category: "Major",
+    tags: ["AI", "Full Stack", "Major"],
+  },
+  {
     id: "syntaxAI",
     name: "SyntaxAI",
     description:
