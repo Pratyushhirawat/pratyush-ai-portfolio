@@ -39,7 +39,7 @@ export default function Footer() {
           <div>
             <a href="#top" className="flex items-center gap-3">
               <img src="/favicon.png" alt="" className="h-11 w-11" />
-              <span className="font-display text-xl font-bold text-indigo">PH Studios</span>
+              <span className="font-display text-xl font-bold text-indigo">PH Solutions</span>
             </a>
             <p className="mt-5 max-w-xs leading-relaxed text-current/65">
               I’m {personal.name}, a Data Science graduate building apps with AI, machine learning and LLMs.
@@ -90,7 +90,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-current/10 pt-6 text-sm text-current/55">
-          <p>© {new Date().getFullYear()} {personal.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} PH Solutions. All rights reserved.</p>
           <a href="/resume.pdf" download className={link}>Download resume</a>
         </div>
       </div>

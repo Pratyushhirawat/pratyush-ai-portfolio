@@ -36,7 +36,7 @@ export default function Navbar() {
           whileHover={{ scale: 1.03 }}
         >
           <img src="/favicon.png" alt="" className="h-9 w-9" />
-          <span className="text-[9px] font-semibold leading-none tracking-wide">PH Studios</span>
+          <span className="text-[9px] font-semibold leading-none tracking-wide">PH Solutions</span>
         </motion.a>
 
         <nav className="hidden items-center gap-1 rounded-full px-2 py-2 lg:flex">
